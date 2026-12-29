@@ -92,9 +92,10 @@ jobs:
           $vt = ".\artifacts\cuda\VERSION.txt"
           if (-not (Test-Path $vt)) { throw "MISSING VERSION.txt in CUDA artifact" }
           $vtRaw = Get-Content $vt -Raw
-          if ($vtRaw -notmatch 'v1\.2\.') { throw "VERSION.txt lacks v1.2.x fingerprint." }
+          if ($vtRaw -notmatch '^(b13689|v1\.2\.)') { throw "VERSION.txt lacks b13689 / v1.2.x tag line." }
           if ($vtRaw -notmatch 'EXE-ONLY') { throw "VERSION.txt lacks EXE-ONLY packaging marker." }
-          Write-Host "VERSION_FINGERPRINT_OK (v1.2.x, EXE-ONLY)"
+          if ($vtRaw -notmatch 'MODE=UNIFIED') { throw "VERSION.txt lacks MODE=UNIFIED marker." }
+          Write-Host "VERSION_FINGERPRINT_OK (b13689 or v1.2.x, EXE-ONLY, UNIFIED)"
 
           Write-Host "=== CUDA EXE-ONLY artifact contents ==="
           Get-ChildItem ".\artifacts\cuda" | Format-Table Name,Length -AutoSize
